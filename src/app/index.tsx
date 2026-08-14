@@ -64,7 +64,7 @@ export default function Index() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#0F172A', // Dark Slate
+    backgroundColor: '#0F172A',
   },
   header: {
     paddingTop: 30,
@@ -91,7 +91,7 @@ const styles = StyleSheet.create({
     fontWeight: '500',
   },
   addButton: {
-    backgroundColor: '#6366F1', // Neon Indigo
+    backgroundColor: '#6366F1', 
     paddingVertical: 16,
     marginHorizontal: 20,
     marginVertical: 12,

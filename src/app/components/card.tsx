@@ -1,15 +1,46 @@
 import api from "@/app/utils/crud-api";
 import { router } from "expo-router";
-import { StyleSheet, Text, TouchableOpacity, View } from "react-native";
+import { Alert, Platform, StyleSheet, Text, TouchableOpacity, View } from "react-native";
 
 export default function Card(props: any) {
-  const delPhone = async (id: string) => {
+  // ฟังก์ชันลบข้อมูลจริง
+  const executeDelete = async () => {
     try {
-      await api.delete('phones/' + id);
+      await api.delete('phones/' + props.phone.id);
       props.refresh();
     } catch (err) {
       console.log(err);
     }
+  };
+
+
+  const confirmDelete = () => {
+    
+    if (Platform.OS === 'web') {
+      const confirmed = window.confirm(`Are you sure you want to delete ${props.phone.name}?`);
+      if (confirmed) {
+        executeDelete();
+      }
+      return;
+    }
+
+  
+    Alert.alert(
+      "Confirm Deletion",
+      `Are you sure you want to delete "${props.phone.name}"? This action cannot be undone.`,
+      [
+        {
+          text: "Cancel",
+          style: "cancel",
+        },
+        {
+          text: "Delete",
+          style: "destructive",
+          onPress: executeDelete,
+        },
+      ],
+      { cancelable: true }
+    );
   };
 
   return (
@@ -47,7 +78,7 @@ export default function Card(props: any) {
         </TouchableOpacity>
 
         <TouchableOpacity
-          onPress={() => delPhone(props.phone.id)}
+          onPress={confirmDelete}
           style={styles.deleteBtn}
         >
           <Text style={styles.deleteBtnText}>DEL</Text>
